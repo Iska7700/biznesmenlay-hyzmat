@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biznesmenlay - Sanly hyzmatlar & Tölegler</title>
+    <!-- FontAwesome Ikonlar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #1a0307;
+            --maroon-deep: #2e080f;
+            --maroon-card: #450d18;
+            --maroon-light: #5c1421;
+            --gold-primary: #e6b842;
+            --gold-glow: rgba(230, 184, 66, 0.2);
+            --gold-gradient: linear-gradient(135deg, #f3d47a 0%, #d49f28 100%);
+            --text-white: #ffffff;
+            --text-muted: #e2b3b9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            line-height: 1.5;
+            padding-bottom: 80px;
+            background-image: radial-gradient(circle at top center, #3d0a13 0%, #1a0307 70%);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Üst Bilgi Çubuğu (Ticker) */
+        .top-bar {
+            background: #110204;
+            border-bottom: 1px solid rgba(230, 184, 66, 0.15);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+        }
+
+        .top-bar-items {
+            display: flex;
+            gap: 15px;
+        }
+
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .top-bar-item i {
+            color: var(--gold-primary);
+        }
+
+        .tg-top-link {
+            color: var(--gold-primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Header */
+        header {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 18px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-title {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .vip-badge {
+            background: var(--gold-gradient);
+            color: #1a0307;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .tg-header-btn {
+            background: rgba(230, 184, 66, 0.1);
+            border: 1px solid rgba(230, 184, 66, 0.4);
+            color: var(--gold-primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .tg-header-btn:hover {
+            background: var(--gold-gradient);
+            color: #1a0307;
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        /* Ana Konteyner */
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Arama Çubuğu */
+        .search-container {
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            background: rgba(69, 13, 24, 0.6);
+            border: 1px solid rgba(230, 184, 66, 0.25);
+            border-radius: 14px;
+            padding: 14px 16px 14px 45px;
+            color: var(--text-white);
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-bar:focus {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 12px rgba(230, 184, 66, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(230, 184, 66, 0.6);
+            font-size: 15px;
+        }
+
+        /* Banner Kahraman Alanı */
+        .hero-banner {
+            background: linear-gradient(145deg, #4d0d1a 0%, #29060c 100%);
+            border: 1px solid rgba(230, 184, 66, 0.25);
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(230, 184, 66, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .badge-promo {
+            display: inline-block;
+            background: rgba(230, 184, 66, 0.15);
+            border: 1px solid rgba(230, 184, 66, 0.4);
+            color: var(--gold-primary);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title {
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ffffff, #ffe9b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold-gradient);
+            color: #1a0307;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(230, 184, 66, 0.3);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 184, 66, 0.5);
+        }
+
+        /* Hızlı Kategoriler / Tablar */
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .category-tabs::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .tab {
+            white-space: nowrap;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: var(--maroon-card);
+            border: 1px solid rgba(230, 184, 66, 0.15);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab.active {
+            background: var(--gold-gradient);
+            color: #1a0307;
+            border-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Hizmet Bölümleri */
+        .section-wrapper {
+            margin-bottom: 28px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-left: 4px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+        }
+
+        .section-title i {
+            color: var(--gold-primary);
+            font-size: 18px;
+        }
+
+        .section-badge {
+            font-size: 11px;
+            color: var(--gold-primary);
+            font-weight: 600;
+        }
+
+        /* Kart Izgarası (2 sütun) */
+        .items-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #3d0a13 0%, #26060c 100%);
+            border: 1px solid rgba(230, 184, 66, 0.18);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 105px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 6px 18px rgba(230, 184, 66, 0.15);
+            background: linear-gradient(135deg, #4d0d1a 0%, #2e080f 100%);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .card-icon-wrapper {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(230, 184, 66, 0.1);
+            border: 1px solid rgba(230, 184, 66, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            font-size: 15px;
+        }
+
+        .tg-mini-badge {
+            font-size: 10px;
+            background: rgba(36, 129, 204, 0.15);
+            border: 1px solid rgba(36, 129, 204, 0.4);
+            color: #4ba3e3;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .card-subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .card-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gold-primary);
+        }
+
+        .card-action i {
+            font-size: 10px;
+            transition: transform 0.2s;
+        }
+
+        .service-card:hover .card-action i {
+            transform: translateX(3px);
+        }
+
+        /* Alt Sabit Navigasyon Barı */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #140205;
+            border-top: 1px solid rgba(230, 184, 66, 0.2);
+            height: 65px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.6);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 500;
+            flex: 1;
+            padding: 8px 0;
+            transition: 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--gold-primary);
+            font-weight: 700;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+        }
+
+        /* Duyuru / Bilgi bandı */
+        .info-strip {
+            background: rgba(230, 184, 66, 0.08);
+            border: 1px dashed rgba(230, 184, 66, 0.3);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .info-strip i {
+            color: var(--gold-primary);
+        }
+
+        /* Duyarlı Tasarım */
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 21px;
+            }
+            .service-card {
+                padding: 12px;
+                min-height: 95px;
+            }
+            .card-title {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Bilgi Çubuğu -->
+    <div class="top-bar">
+        <div class="top-bar-items">
+            <span class="top-bar-item"><i class="fa-solid fa-bolt"></i> Çalt gowşuryş</span>
+            <span class="top-bar-item"><i class="fa-solid fa-shield-halved"></i> Sözümize jogap berýäris</span>
+        </div>
+        <a href="https://t.me/biznesmenlay" target="_blank" class="tg-top-link">
+            <i class="fa-brands fa-telegram"></i> @biznesmenlay
+        </a>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-section">
+            <span class="logo-title">Biznesmenlay</span>
+            <span class="vip-badge">VIP</span>
+        </div>
+        <a href="https://t.me/biznesmenlay" target="_blank" class="tg-header-btn">
+            <i class="fa-brands fa-telegram"></i> @biznesmenlay
+        </a>
+    </header>
+
+    <!-- Ana Konteyner -->
+    <main class="container">
+
+        <!-- Arama Çubuğu -->
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" class="search-bar" placeholder="Hyzmat gözle (Bilet, Internet, TV, Suw)...">
+        </div>
+
+        <!-- Banner Kahraman Kartı -->
+        <div class="hero-banner">
+            <span class="badge-promo">Türkmenistanda iň amatly bahalar</span>
+            <h1 class="hero-title">Sanly hyzmatlar &<br>Töleg ulgamy</h1>
+            <p class="hero-desc">Islän hyzmatyňyzy saýlaň we basyp, göni Telegram arkaly sargyt beriň.</p>
+            <a href="https://t.me/biznesmenlay" target="_blank" class="hero-btn">
+                <i class="fa-brands fa-telegram"></i> Telegramda habarlaşyň
+                <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i>
+            </a>
+        </div>
+
+        <!-- Kategori Hızlı Linkleri -->
+        <div class="category-tabs">
+            <div class="tab active">Ählisi</div>
+            <div class="tab">Ulag & Bilet</div>
+            <div class="tab">Internet</div>
+            <div class="tab">Telefon</div>
+            <div class="tab">Teleýaýlym</div>
+            <div class="tab">Mediýa</div>
+            <div class="tab">Suw & Jemagat</div>
+        </div>
+
+        <!-- 1. Biznesmenlay Töleg (Transport) -->
+        <div class="section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-gem"></i> Biznesmenlay Töleg — Transport
+                </h2>
+                <span class="section-badge">Amatly we Çalt</span>
+            </div>
+            <div class="items-grid">
+                <!-- Howa ýollary bilet -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-plane"></i>
+                        </div>
+                        <span class="tg-mini-badge"><i class="fa-brands fa-telegram"></i> Süratli</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Howa ýollary bilet</h3>
+                        <p class="card-subtitle">Uçar biletlerini sargyt et</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Sargyt et</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Demir ýol bilet -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-train"></i>
+                        </div>
+                        <span class="tg-mini-badge"><i class="fa-brands fa-telegram"></i> 24/7</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Demir ýol bilet</h3>
+                        <p class="card-subtitle">Otly biletlerini sargyt et</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Sargyt et</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 2. Internet -->
+        <div class="section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-wifi"></i> Internet
+                </h2>
+                <span class="section-badge">Balanse doldurmak</span>
+            </div>
+            <div class="items-grid">
+                <!-- Aştu Internet -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <span class="tg-mini-badge">AŞTU</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Aştu Internet</h3>
+                        <p class="card-subtitle">Tiz wagtda töleg</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Töle</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Telekom Internet -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <span class="tg-mini-badge">Telekom</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Telekom Internet</h3>
+                        <p class="card-subtitle">Internet tölegleri</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Töle</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 3. Telefon -->
+        <div class="section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-phone"></i> Telefon
+                </h2>
+                <span class="section-badge">Gürleşikler & Aragatnaşyk</span>
+            </div>
+            <div class="items-grid">
+                <!-- Aştu Telefon -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-phone-flip"></i>
+                        </div>
+                        <span class="tg-mini-badge">AŞTU</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Aştu Telefon</h3>
+                        <p class="card-subtitle">Şäher we öý telefonlary</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Töle</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Telekom Telefon -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-mobile-screen"></i>
+                        </div>
+                        <span class="tg-mini-badge">Telekom</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Telekom Telefon</h3>
+                        <p class="card-subtitle">Öý we ykjam aragatnaşyk</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Töle</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 4. Teleýaýlym -->
+        <div class="section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-satellite-dish"></i> Teleýaýlym
+                </h2>
+                <span class="section-badge">Telewideniýe</span>
+            </div>
+            <div class="items-grid">
+                <!-- Älem TV -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-tv"></i>
+                        </div>
+                        <span class="tg-mini-badge">Älem TV</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Älem TV</h3>
+                        <p class="card-subtitle">Sputnik TV paketleri</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Töle</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- AŞTU IPTV -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-display"></i>
+                        </div>
+                        <span class="tg-mini-badge">IPTV</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">AŞTU IPTV</h3>
+                        <p class="card-subtitle">Sanly interaktiw TV</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Töle</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Kabel TV -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-cable-car"></i>
+                        </div>
+                        <span class="tg-mini-badge">Kabel</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Kabel TV</h3>
+                        <p class="card-subtitle">Kabel teleýaýlymlary</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Töle</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Nowça TV -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-compact-disc"></i>
+                        </div>
+                        <span class="tg-mini-badge">Nowça</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Nowça TV</h3>
+                        <p class="card-subtitle">Online TV hyzmatlary</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Töle</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 5. Mediýa we Güýmenje -->
+        <div class="section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-music"></i> Mediýa we Güýmenje
+                </h2>
+                <span class="section-badge">Streaming & Entertainment</span>
+            </div>
+            <div class="items-grid">
+                <!-- Belet Film -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <span class="tg-mini-badge">Belet</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Belet Film</h3>
+                        <p class="card-subtitle">Kino we seriallar</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Abuna bol</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Sazz TM -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-headphones"></i>
+                        </div>
+                        <span class="tg-mini-badge">Sazz</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Sazz TM</h3>
+                        <p class="card-subtitle">Saz we aýdymlar</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Abuna bol</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Belet Music -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <span class="tg-mini-badge">Music</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Belet Music</h3>
+                        <p class="card-subtitle">Tolkunly aýdymlar</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Abuna bol</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Aýdym.com -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-circle-play"></i>
+                        </div>
+                        <span class="tg-mini-badge">Aýdym</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Aýdym.com</h3>
+                        <p class="card-subtitle">Türkmen aýdymlary</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Abuna bol</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- Hiňlen -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-microphone"></i>
+                        </div>
+                        <span class="tg-mini-badge">Hiňlen</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Hiňlen</h3>
+                        <p class="card-subtitle">Karaoke & Güýmenje</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Abuna bol</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- E-Kitap -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <span class="tg-mini-badge">Kitap</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">E-Kitap</h3>
+                        <p class="card-subtitle">Elektron kitaphanalar</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Abuna bol</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 6. Hojalyk we Jemagat Hyzmatlary & Suw -->
+        <div class="section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fa-solid fa-faucet-drip"></i> Hojalyk, Jemagat & Arassa Suw
+                </h2>
+                <span class="section-badge">Gündelik hyzmatlar</span>
+            </div>
+            <div class="items-grid">
+                <!-- Agyz suw tölegi -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <span class="tg-mini-badge">Jemagat</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">Agyz suw tölegi</h3>
+                        <p class="card-subtitle">Suw hasabyna töleg</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Töleg et</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- TUT 19L Arassa Suw -->
+                <a href="https://t.me/biznesmenlay" target="_blank" class="service-card">
+                    <div class="card-top">
+                        <div class="card-icon-wrapper">
+                            <i class="fa-solid fa-bottle-water"></i>
+                        </div>
+                        <span class="tg-mini-badge">TUT 19L</span>
+                    </div>
+                    <div>
+                        <h3 class="card-title">TUT 19L Arassa Suw</h3>
+                        <p class="card-subtitle">Online Suw Zakaz</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Zakaz et</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Bilgi Bandı -->
+        <div class="info-strip">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>Sargytlar Telegram arkaly çalt we ygtybarly ýerine ýetirilýär.</span>
+        </div>
+
+    </main>
+
+    <!-- Alt Sabit Menü -->
+    <nav class="bottom-nav">
+        <a href="https://t.me/biznesmenlay" target="_blank" class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Baş sahypa</span>
+        </a>
+        <a href="https://t.me/biznesmenlay" target="_blank" class="nav-item">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Gözleg</span>
+        </a>
+        <a href="https://t.me/biznesmenlay" target="_blank" class="nav-item">
+            <i class="fa-solid fa-heart"></i>
+            <span>Halananlar</span>
+        </a>
+        <a href="https://t.me/biznesmenlay" target="_blank" class="nav-item">
+            <i class="fa-brands fa-telegram"></i>
+            <span>Sargyt et</span>
+        </a>
+    </nav>
+
+</body>
+</html>
